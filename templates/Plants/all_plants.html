@@ -51,6 +51,32 @@
                 </option>
             </select>
 
+
+            <div class="country-filter">
+
+                <select name="country" id="countrySelect">
+                    <option value="">All Countries</option>
+            
+                    {% for country in countries %}
+                        <option
+                            value="{{ country.id }}"
+                            data-flag="{{ country.flag.url }}"
+                            {% if selected_country == country.id|stringformat:"s" %}selected{% endif %}>
+                            {{ country.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            
+                <img
+                    id="selectedCountryFlag"
+                    src="{% if selected_country %}{% for country in countries %}{% if selected_country == country.id|stringformat:'s' %}{{ country.flag.url }}{% endif %}{% endfor %}{% endif %}"
+                    alt="Country Flag"
+                    {% if not selected_country %}hidden{% endif %}
+                >
+            
+            </div>
+            
+
             <button type="submit">Apply Filters</button>
 
         </form>
@@ -62,44 +88,8 @@
     <div class="plants-grid">
 
         {% for plant in plants %}
-
-            <article class="plant-card">
-
-                <a href="{% url 'plant_detail' plant.id %}" class="plant-image">
-                    <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
-                </a>
-
-                <div class="plant-card-content">
-
-                    <span class="plant-category">
-                        {{ plant.get_category_display }}
-                    </span>
-
-                    <h3>
-                        <a href="{% url 'plant_detail' plant.id %}">
-                            {{ plant.name }}
-                        </a>
-                    </h3>
-
-                    <p>{{ plant.about|truncatewords:18 }}</p>
-
-                    <div class="plant-card-footer">
-
-                        {% if plant.is_edible %}
-                            <span class="edible-badge">Edible</span>
-                        {% else %}
-                            <span class="non-edible-badge">Non-Edible</span>
-                        {% endif %}
-
-                        <a href="{% url 'plant_detail' plant.id %}">
-                            View Details →
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </article>
+        
+        {% include 'Plants/plant_card.html' with plant=plant %}
 
         {% empty %}
 
@@ -114,5 +104,24 @@
     </div>
 
 </section>
+
+
+<script>
+    const countrySelect = document.getElementById("countrySelect");
+    const countryFlag = document.getElementById("selectedCountryFlag");
+
+    countrySelect.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const flag = selectedOption.dataset.flag;
+
+        if (flag) {
+            countryFlag.src = flag;
+            countryFlag.hidden = false;
+        } else {
+            countryFlag.hidden = true;
+        }
+    });
+</script>
+
 
 {% endblock %}

@@ -20,4 +20,6 @@ urlpatterns = [
 
     # Delete Plant
     path("<int:plant_id>/delete/", views.delete_plant, name="delete_plant"),
+
+    path("country/<int:country_id>/", views.country_plants, name="country_plants"),
 ]

@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Plants from {{ country.name }} | Planteer{% endblock %}
+
+{% block content %}
+
+<section class="plants-hero country-hero">
+
+    <span class="section-label">EXPLORE BY COUNTRY</span>
+
+    <div class="country-page-heading">
+        <img src="{{ country.flag.url }}" alt="{{ country.name }} flag">
+        <h1>Plants from <span>{{ country.name }}.</span></h1>
+    </div>
+
+    <p>
+        Discover the plants associated with {{ country.name }} and explore
+        their unique characteristics.
+    </p>
+
+</section>
+
+<section class="plants-section">
+
+    <div class="plants-toolbar">
+        <div>
+            <h2>{{ country.name }} Plants</h2>
+            <p>Explore {{ plants|length }} plants from this country.</p>
+        </div>
+
+        <a href="{% url 'all_plants' %}" class="view-all">
+            ← All Plants
+        </a>
+    </div>
+
+    <div class="plants-grid">
+
+    {% for plant in plants %}
+
+    {% include 'Plants/plant_card.html' with plant=plant %}
+    
+    {% empty %}
+    
+        <div class="empty-plants">
+            <h3>No Plants Found</h3>
+            <p>No plants are currently associated with {{ country.name }}.</p>
+        </div>
+    
+    {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

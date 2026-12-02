@@ -1,13 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Plant, Comment
+from .models import Plant, Comment, Country
 from django.db.models import Q
 from django.http import JsonResponse
 
 def all_plants(request):
-    plants = Plant.objects.all()
+    plants = Plant.objects.all().order_by("-created_at")
 
-    category = request.GET.get("category")
-    is_edible = request.GET.get("is_edible")
+    category = request.GET.get("category","")
+    is_edible = request.GET.get("is_edible", "")
+    country_id = request.GET.get("country","")
 
     if category:
         plants = plants.filter(category=category)
@@ -17,11 +18,18 @@ def all_plants(request):
     elif is_edible == "false":
         plants = plants.filter(is_edible=False)
 
+    if country_id:
+        plants = plants.filter(countries__id=country_id)
+
+    countries = Country.objects.all().order_by("name")
+
     context = {
         "plants": plants,
         "categories": Plant.Category.choices,
         "selected_category": category,
         "selected_edible": is_edible,
+        "countries" : countries,
+        "selected_country" : country_id
     }
 
     return render(request, "Plants/all_plants.html", context)
@@ -152,3 +160,17 @@ def delete_plant(request, plant_id):
     return render(request, "Plants/delete_plant.html", {
         "plant": plant,
     })
+
+def country_plants(request, country_id):
+    country = get_object_or_404(Country, id=country_id)
+
+    plants = Plant.objects.filter(
+        countries=country
+    ).order_by("name")
+
+    context = {
+        "country": country,
+        "plants": plants,
+    }
+
+    return render(request, "Plants/country_plants.html", context)

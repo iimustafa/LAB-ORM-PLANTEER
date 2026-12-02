@@ -6661,3 +6661,116 @@ html[data-mode="dark"] #mode-toggle {
 .hero-video-search button {
     color: #ffffff !important;
 }
+
+
+/* Country Filter */
+.country-filter {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.country-filter select {
+    width: 100%;
+}
+
+.country-filter img {
+    width: 28px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 3px;
+    position: absolute;
+    right: 42px;
+    pointer-events: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.country-filter img[hidden] {
+    display: none;
+}
+
+
+/* Plant Countries */
+.plant-countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.plant-country {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-color);
+}
+
+.plant-country img {
+    width: 22px;
+    height: 15px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* Plant Detail - Native Countries */
+.plant-countries-section {
+    margin-top: 25px;
+}
+
+.plant-countries-section h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.plant-countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.plant-country {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-color);
+}
+
+.plant-country img {
+    width: 24px;
+    height: 17px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* Country Plants Page */
+.country-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.country-page-heading img {
+    width: 58px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.country-page-heading h1 {
+    margin: 0;
+}
+
+.country-hero {
+    text-align: center;
+}

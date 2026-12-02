@@ -1,0 +1,47 @@
+
+<article class="plant-card">
+
+    <a href="{% url 'plant_detail' plant.id %}" class="plant-image">
+        <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
+    </a>
+
+    <div class="plant-card-content">
+
+        <span class="plant-category">
+            {{ plant.get_category_display }}
+        </span>
+
+        <h3>
+            <a href="{% url 'plant_detail' plant.id %}">
+                {{ plant.name }}
+            </a>
+        </h3>
+
+        <p>{{ plant.about|truncatewords:18 }}</p>
+
+        <div class="plant-countries">
+            {% for country in plant.countries.all %}
+                <div class="plant-country">
+                    <img src="{{ country.flag.url }}" alt="{{ country.name }} flag">
+                    <span>{{ country.name }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="plant-card-footer">
+
+            {% if plant.is_edible %}
+                <span class="edible-badge">Edible</span>
+            {% else %}
+                <span class="non-edible-badge">Non-Edible</span>
+            {% endif %}
+
+            <a href="{% url 'plant_detail' plant.id %}">
+                View Details →
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
